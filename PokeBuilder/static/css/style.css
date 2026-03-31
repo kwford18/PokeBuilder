@@ -1,0 +1,47 @@
+/* Styles for the application title */
+.poke {
+    color: red;
+}
+
+.builder {
+    color: white;
+}
+
+/* Styles for type effectiveness table cells */
+
+.cell-super-weak {
+    background-color: #dc3545 !important;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell-weak {
+    background-color: #f8d7da !important;
+    color: #842029;
+}
+
+.cell-neutral {
+    color: #ccc;
+}
+
+.cell-resist {
+    background-color: #d1e7dd !important;
+    color: #0f5132;
+}
+
+.cell-super-resist {
+    background-color: #198754 !important;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cell-immune {
+    background-color: #212529 !important;
+    color: #999;
+}
+
+/* Centere table cells vertically */
+table th,
+table td {
+    vertical-align: middle;
+}

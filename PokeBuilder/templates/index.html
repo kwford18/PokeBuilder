@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéBuilder Analysis</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-dark">
+    <div class="text-center">
+        <h1 class="title">
+            <span class="poke">Poké</span><span class="builder">Builder</span>
+        </h1>
+        <h4 class="text-secondary"><em>Analyze your Pokémon team's type composition!</em></h4>
+    </div>
+
+    {% macro type_dropdown(class_name) %}
+    <select class="form-select type-select {{ class_name }}" aria-label="Type Select">
+        <option value="">- None -</option>
+        {% for type in all_types %}
+            <option value="{{ type }}">{{ type|capitalize }}</option>
+        {% endfor %}
+    </select>
+    {% endmacro %}
+
+    <div class="container my-5">
+        
+        <div id="builder-view">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h1 class="h4 mb-0">Team Composition</h1>
+                    <button id="view-history-btn" class="btn btn-sm btn-light text-primary fw-bold">View Saved Teams</button>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Select your team's types below. The analysis updates automatically.</p>
+                    
+                    <div id="input-container">
+                        <div class="row fw-bold mb-2 text-center d-none d-md-flex">
+                            <div class="col-1">#</div>
+                            <div class="col">Primary Type</div>
+                            <div class="col">Secondary Type</div>
+                        </div>
+
+                        {% for i in range(1, 7) %}
+                        <div class="row mb-2 align-items-center pokemon-row">
+                            <div class="col-1 text-center fw-bold">{{ i }}</div>
+                            <div class="col">{{ type_dropdown('type-1') }}</div>
+                            <div class="col">{{ type_dropdown('type-2') }}</div>
+                        </div>
+                        {% endfor %}
+
+                        <div class="d-flex justify-content-end align-items-center mt-4">
+                            <span id="save-message" class="me-3 fw-bold"></span>
+                            
+                            <button id="cancel-edit-btn" class="btn btn-secondary me-2" type="button" style="display:none;">Cancel</button>
+                            <button id="save-btn" class="btn btn-success" type="button">Save Team to DB</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-area" class="mt-4" style="display:none;">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h3 class="h5 mb-0">Coverage Matrix</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm text-center mb-0" id="matrix-table">
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="mb-2">
+                            <strong>Major Weaknesses:</strong> 
+                            <span id="weakness-area"></span>
+                        </div>
+                        <div>
+                            <strong>Recommended Counters:</strong> 
+                            <span id="recommendation-area"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="history-view" style="display:none;">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                    <h1 class="h4 mb-0">Saved Teams</h1>
+                    <button id="back-btn" class="btn btn-sm btn-light fw-bold">Back to Builder</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 50px;">#</th>
+                                    <th>Team Composition</th>
+                                    <th>Weaknesses</th>
+                                    <th>Recommendations</th>
+                                    <th style="width: 150px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="/static/js/functions.js"></script>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
