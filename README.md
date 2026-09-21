@@ -88,8 +88,6 @@ I used Google Gemini 3.0. It was used in the following ways:
 - Frontend assitance with Boostrap and jQuery
 - Debugging assistance, primarily with Docker
 
-*See the section below titled "AI Prompts & Usage" for a more detailed summary.*
-
 ### What did you learn by applying the code / building the project?
 Arguably the most important skill I *reinforced* was practicing Table Driven Design. While this isn't a new skill I learned during this project, I did utilize it when creating the type matchup data structure, as well as the logic for the interaction between types. Doing this allows PokéBuilder to be more easily improved, maintained, tested, and debugged (since adding/modifying types is trivial in their current structure).
 
